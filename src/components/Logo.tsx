@@ -22,6 +22,10 @@ const CX = 340;
 const CY = 160;
 const SERIF = "var(--font-serif)";
 
+// Round so the server and client serialize identical strings (avoids hydration
+// mismatches from full-precision floating-point coordinates).
+const r = (n: number) => Math.round(n * 1000) / 1000;
+
 export default function Logo({
   width = 220,
   showWordmark = true,
@@ -39,10 +43,10 @@ export default function Logo({
     rays.push(
       <line
         key={i}
-        x1={CX + 86 * Math.cos(a)}
-        y1={CY + 86 * Math.sin(a)}
-        x2={CX + 94 * Math.cos(a)}
-        y2={CY + 94 * Math.sin(a)}
+        x1={r(CX + 86 * Math.cos(a))}
+        y1={r(CY + 86 * Math.sin(a))}
+        x2={r(CX + 94 * Math.cos(a))}
+        y2={r(CY + 94 * Math.sin(a))}
         stroke={C.ray}
         strokeWidth={1.5}
         strokeLinecap="round"

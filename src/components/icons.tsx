@@ -6,6 +6,9 @@ interface IconProps {
   className?: string;
 }
 
+// Round computed coordinates so SSR and client markup match (no hydration drift).
+const r = (n: number) => Math.round(n * 1000) / 1000;
+
 export function RosaryIcon({ size = 22, className }: IconProps) {
   const beads: [number, number][] = [
     [30, 22], [22, 37], [24, 53], [35, 64],
@@ -33,10 +36,10 @@ export function SacredHeartIcon({ size = 22, className }: IconProps) {
     rays.push(
       <line
         key={i}
-        x1={cx + 26 * Math.cos(a)}
-        y1={cy + 26 * Math.sin(a)}
-        x2={cx + outer * Math.cos(a)}
-        y2={cy + outer * Math.sin(a)}
+        x1={r(cx + 26 * Math.cos(a))}
+        y1={r(cy + 26 * Math.sin(a))}
+        x2={r(cx + outer * Math.cos(a))}
+        y2={r(cy + outer * Math.sin(a))}
         strokeWidth={2}
         strokeLinecap="round"
       />,
