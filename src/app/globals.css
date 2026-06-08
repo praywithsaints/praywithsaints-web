@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Breakpoints — base styles target mobile (320–600px).
+     tablet: 601–1024px, desktop: 1025px and up. */
+  --breakpoint-tablet: 601px;
+  --breakpoint-desktop: 1025px;
+
+  /* Brand palette (matches the native app) */
+  --color-brand: #5b3a8c;
+  --color-brand-dark: #3e2766;
+  --color-accent: #c9a227;
+  --color-paper: #f6f3ef;
+  --color-card: #ffffff;
+  --color-ink: #2b2535;
+  --color-ink-muted: #6e6781;
+  --color-line: #e7e1d8;
+
+  /* Serif used for prayer text (loaded via next/font in layout.tsx) */
+  --font-serif: var(--font-eb-garamond), Georgia, "Times New Roman", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
